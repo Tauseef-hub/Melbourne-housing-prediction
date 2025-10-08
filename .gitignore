@@ -1,0 +1,19 @@
+# Data files
+*.csv
+*.xlsx
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Models
+models/*.pkl
+models/*.joblib
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
