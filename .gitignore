@@ -1,6 +1,5 @@
 # Data files
 *.csv
-*.xlsx
 data/
 
 # Python
