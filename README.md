@@ -2,7 +2,7 @@
 
 **Machine learning model predicting Melbourne property prices using Random Forest regression to identify undervalued investment opportunities**
 
-![Model Performance](visuals/model_performance.png)
+![Model Performance](https://raw.githubusercontent.com/Tauseef-hub/Melbourne-housing-prediction/main/visuals/model_performance.png)
 
 ## Executive Summary
 
