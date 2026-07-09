@@ -1,3 +1,7 @@
+import sys
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 import pandas as pd
 import numpy as np
 
@@ -12,21 +16,21 @@ print(f"Starting with {len(df)} properties")
 print("\n--- HANDLING MISSING VALUES ---")
 
 # For Bedroom2, Bathroom, Car: Fill with median (most properties have similar counts)
-df['Bedroom2'].fillna(df['Bedroom2'].median(), inplace=True)
-df['Bathroom'].fillna(df['Bathroom'].median(), inplace=True)
-df['Car'].fillna(df['Car'].median(), inplace=True)
+df['Bedroom2'] = df['Bedroom2'].fillna(df['Bedroom2'].median())
+df['Bathroom'] = df['Bathroom'].fillna(df['Bathroom'].median())
+df['Car'] = df['Car'].fillna(df['Car'].median())
 print("✓ Filled Bedroom2, Bathroom, Car with median values")
 
 # For Landsize & BuildingArea: Fill with 0 (units/apartments often don't have land)
 # We'll create a flag to track this was missing (important info!)
 df['Landsize_missing'] = df['Landsize'].isnull().astype(int)
 df['BuildingArea_missing'] = df['BuildingArea'].isnull().astype(int)
-df['Landsize'].fillna(0, inplace=True)
-df['BuildingArea'].fillna(0, inplace=True)
+df['Landsize'] = df['Landsize'].fillna(0)
+df['BuildingArea'] = df['BuildingArea'].fillna(0)
 print("✓ Filled Landsize & BuildingArea with 0 (flagged missing values)")
 
 # For YearBuilt: Fill with median year
-df['YearBuilt'].fillna(df['YearBuilt'].median(), inplace=True)
+df['YearBuilt'] = df['YearBuilt'].fillna(df['YearBuilt'].median())
 print("✓ Filled YearBuilt with median year")
 
 # Drop rows still missing critical location data
